@@ -85,9 +85,13 @@
   .cover {
     text-align: center;
     padding: 28px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
   }
 
   .cover-top {
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -109,6 +113,7 @@
   .cover-eyebrow {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     padding: 5px 13px;
     border-radius: 99px;
@@ -121,29 +126,44 @@
     margin-bottom: 12px;
   }
 
+  /* 修正封面大字居中对齐 */
   .cover h1 {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     font-family: var(--serif);
     font-size: 34px;
     font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: 0.02em;
+    line-height: 1.24;
+    letter-spacing: 0.04em;
+    padding-left: 0.04em; /* 补偿最后一个字右侧的多余字距，让视觉真正居中 */
     color: var(--ink);
-    margin-bottom: 8px;
+    margin: 0 auto 8px;
   }
 
   .cover h1 span {
     display: block;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+    padding-left: 0.04em;
     background: linear-gradient(120deg, #b8466f, #d7789a 55%, #8a6bb8);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
   }
 
   .cover-sub {
     font-size: 13.5px;
     color: var(--ink-soft);
     line-height: 1.75;
-    margin: 8px 6px 16px;
+    margin: 8px auto 16px;
+    text-align: center;
   }
 
   .cover-pills {
@@ -187,6 +207,7 @@
     font-size: 11px;
     color: #b595a4;
     line-height: 1.6;
+    text-align: center;
   }
 
   /* ============ 题目页 ============ */
@@ -817,7 +838,10 @@
     </svg>
 
     <div class="cover-eyebrow">✦ 十二系情感引力场 ✦</div>
-    <h1>你是什么<span>情感人设？</span></h1>
+    <h1>
+      <span style="color: var(--ink); -webkit-text-fill-color: var(--ink); background: none;">你是什么</span>
+      <span>情感人设？</span>
+    </h1>
     <p class="cover-sub">
       不是简单测性格，而是看见你在关系里的引力方向。<br>
       测完会给出你的专属人设，以及最匹配的三种情感人设。
@@ -932,9 +956,6 @@
 
 <script>
 (function() {
-  // ============================================================
-  // 一、十二系情感人设数据
-  // ============================================================
   const TYPES = {
     gravity: {
       name: "重力系",
@@ -1501,9 +1522,6 @@
     }
   };
 
-  // ============================================================
-  // 二、12道题目
-  // ============================================================
   const QUESTIONS = [
     {
       title: "很在意的人突然回复变慢、语气变冷，你的第一反应更接近？",
@@ -1615,9 +1633,6 @@
     }
   ];
 
-  // ============================================================
-  // 三、SVG 插画生成
-  // ============================================================
   function buildTypeSVG(id, size, className) {
     const t = TYPES[id];
     const uid = id + "_" + Math.random().toString(36).slice(2, 7);
@@ -1649,11 +1664,8 @@
     `;
   }
 
-  // ============================================================
-  // 四、状态与元素
-  // ============================================================
   let step = 0;
-  let answers = []; // { optionIndex, main, sub }
+  let answers = [];
 
   const coverScreen = document.getElementById("coverScreen");
   const quizScreen = document.getElementById("quizScreen");
@@ -1688,9 +1700,6 @@
   const growthList = document.getElementById("growthList");
   const matchList = document.getElementById("matchList");
 
-  // ============================================================
-  // 五、渲染题目与显式上一步/下一步
-  // ============================================================
   function renderQuestion() {
     const q = QUESTIONS[step];
     const numStr = String(step + 1).padStart(2, "0");
@@ -1763,9 +1772,6 @@
     }
   }
 
-  // ============================================================
-  // 六、计算与结果
-  // ============================================================
   function computeResult() {
     const scores = {};
     Object.keys(TYPES).forEach(k => scores[k] = 0);
@@ -1864,9 +1870,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // ============================================================
-  // 七、分享与重置
-  // ============================================================
   function getShareText() {
     const res = computeResult();
     const type = TYPES[res.topId];
@@ -1924,9 +1927,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // ============================================================
-  // 八、事件绑定
-  // ============================================================
   startBtn.addEventListener("click", () => {
     step = 0;
     answers = [];
