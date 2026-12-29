@@ -2,1041 +2,534 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>十二系情感引力场 · 情感人设与关系匹配测试</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>十二系情感引力场 · 情感人设与关系匹配</title>
 <style>
-  :root {
-    --ink: #35242e;
-    --ink-soft: #6f5663;
-    --muted: #9c7f8e;
-    --rose: #c85a82;
-    --rose-deep: #a63c64;
-    --rose-soft: #f8dfe9;
-    --cream: #fffafc;
-    --lav: #8a6bb8;
-    --peach: #f3b6b0;
-    --line: rgba(196, 132, 160, 0.28);
-    --glass: rgba(255, 255, 255, 0.76);
-    --shadow: 0 22px 55px -18px rgba(173, 82, 120, 0.28), 0 6px 18px rgba(90, 45, 68, 0.06);
-    --serif: "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
-    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    min-height: 100%;
-  }
-
-  body {
-    font-family: var(--sans);
-    color: var(--ink);
-    background:
-      radial-gradient(circle at 12% 8%, rgba(255, 205, 224, 0.85), transparent 34%),
-      radial-gradient(circle at 88% 14%, rgba(214, 198, 255, 0.55), transparent 36%),
-      radial-gradient(circle at 50% 100%, rgba(255, 224, 214, 0.7), transparent 44%),
-      linear-gradient(160deg, #fff8fb 0%, #fdf0f6 44%, #f6eefb 100%);
-    display: flex;
-    justify-content: center;
-    padding: 18px 14px 40px;
-    line-height: 1.6;
-  }
-
-  .app {
-    width: 100%;
-    max-width: 460px;
-  }
-
-  .card {
-    position: relative;
-    background: var(--glass);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.85);
-    border-radius: 34px;
-    box-shadow: var(--shadow);
-    padding: 26px 22px;
-    overflow: hidden;
-  }
-
-  .card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(1.5px 1.5px at 14% 18%, rgba(255,255,255,0.95), transparent),
-      radial-gradient(1.2px 1.2px at 82% 12%, rgba(214, 142, 176, 0.55), transparent),
-      radial-gradient(1.5px 1.5px at 72% 76%, rgba(255,255,255,0.9), transparent),
-      radial-gradient(1.2px 1.2px at 24% 84%, rgba(180, 136, 214, 0.45), transparent);
-    opacity: 0.85;
-  }
-
-  .hidden {
-    display: none !important;
-  }
-
-  /* ============ 封面 ============ */
-  .cover {
-    text-align: center;
-    padding: 28px 20px 24px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .cover-top {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: #b37d95;
-    margin-bottom: 6px;
-    position: relative;
-    z-index: 2;
-  }
-
-  .cover-orb {
-    width: 100%;
-    max-width: 320px;
-    margin: 0 auto 4px;
-    display: block;
-  }
-
-  .cover-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 5px 13px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(214, 146, 178, 0.45);
-    color: var(--rose-deep);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    margin-bottom: 12px;
-  }
-
-  /* 封面两行大字：彻底视觉居中 */
-  .cover h1 {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    font-family: var(--serif);
-    font-size: 34px;
-    font-weight: 800;
-    line-height: 1.28;
-    letter-spacing: 0.02em;
-    color: var(--ink);
-    margin: 2px auto 8px;
-    padding: 0;
-  }
-
-  .cover h1 .line {
-    display: block;
-    width: auto;
-    text-align: center;
-    white-space: nowrap;
-    letter-spacing: 0.02em;
-    padding: 0;
-    margin: 0 auto;
-  }
-
-  .cover h1 .line-1 {
-    color: var(--ink);
-  }
-
-  .cover h1 .line-2 {
-    /* 补偿全角问号右侧空白，让视觉中心和第一行严格重合 */
-    transform: translateX(0.24em);
-    background: linear-gradient(120deg, #b8466f, #d7789a 55%, #8a6bb8);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-
-  .cover-sub {
-    font-size: 13.5px;
-    color: var(--ink-soft);
-    line-height: 1.75;
-    margin: 8px auto 16px;
-    text-align: center;
-  }
-
-  .cover-pills {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
-    margin-bottom: 20px;
-  }
-
-  .mini-pill {
-    font-size: 11px;
-    color: #8f526e;
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(218, 156, 184, 0.42);
-    padding: 5px 10px;
-    border-radius: 99px;
-  }
-
-  .btn-main {
-    width: 100%;
-    border: none;
-    border-radius: 99px;
-    padding: 15px 22px;
-    background: linear-gradient(135deg, #df789b, #bd4875);
-    color: #fff;
-    font-size: 15.5px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    box-shadow: 0 14px 28px -10px rgba(188, 72, 117, 0.55);
-    transition: transform 0.18s ease, box-shadow 0.18s ease;
-  }
-
-  .btn-main:active {
-    transform: scale(0.98);
-  }
-
-  .cover-foot {
-    margin-top: 14px;
-    font-size: 11px;
-    color: #b595a4;
-    line-height: 1.6;
-    text-align: center;
-  }
-
-  /* ============ 题目页 ============ */
-  .quiz-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-  }
-
-  .quiz-label {
-    font-size: 12px;
-    color: var(--muted);
-    letter-spacing: 0.06em;
-    font-weight: 600;
-  }
-
-  .quiz-count {
-    font-size: 12px;
-    color: var(--rose-deep);
-    font-weight: 700;
-    background: rgba(255, 255, 255, 0.75);
-    padding: 3px 10px;
-    border-radius: 99px;
-    border: 1px solid var(--line);
-  }
-
-  .progress-track {
-    height: 7px;
-    border-radius: 99px;
-    background: rgba(214, 176, 194, 0.35);
-    overflow: hidden;
-    margin-bottom: 20px;
-  }
-
-  .progress-fill {
-    height: 100%;
-    width: 8%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, #e7a1ba, #c85a82, #9d72c2);
-    transition: width 0.3s ease;
-  }
-
-  .q-number {
-    font-family: var(--serif);
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--rose);
-    letter-spacing: 0.12em;
-    margin-bottom: 6px;
-  }
-
-  .q-title {
-    font-family: var(--serif);
-    font-size: 21px;
-    font-weight: 700;
-    line-height: 1.48;
-    color: var(--ink);
-    margin-bottom: 18px;
-    min-height: 64px;
-  }
-
-  .options {
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-  }
-
-  .opt-btn {
-    width: 100%;
-    border: 1.5px solid rgba(218, 170, 192, 0.55);
-    background: rgba(255, 255, 255, 0.72);
-    border-radius: 22px;
-    padding: 13px 14px;
-    display: flex;
-    align-items: flex-start;
-    gap: 11px;
-    text-align: left;
-    cursor: pointer;
-    transition: all 0.18s ease;
-    color: var(--ink);
-    font-size: 14px;
-    line-height: 1.55;
-  }
-
-  .opt-btn:hover {
-    border-color: #d68ca9;
-    background: rgba(255, 251, 253, 0.96);
-  }
-
-  .opt-btn.selected {
-    border-color: var(--rose);
-    background: #fff3f8;
-    box-shadow: 0 0 0 3px rgba(200, 90, 130, 0.1);
-  }
-
-  .opt-key {
-    width: 23px;
-    height: 23px;
-    border-radius: 50%;
-    background: var(--rose-soft);
-    color: var(--rose-deep);
-    font-size: 11.5px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    margin-top: 1px;
-    transition: all 0.18s;
-  }
-
-  .opt-btn.selected .opt-key {
-    background: var(--rose);
-    color: #fff;
-  }
-
-  .quiz-tip {
-    text-align: center;
-    font-size: 11.5px;
-    color: #b08e9d;
-    margin-top: 14px;
-  }
-
-  .quiz-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 10px;
-    padding-top: 14px;
-    border-top: 1px dashed rgba(204, 150, 176, 0.4);
-  }
-
-  .btn-back {
-    border: 1.5px solid rgba(202, 152, 178, 0.55);
-    background: rgba(255, 255, 255, 0.6);
-    color: #8a5b70;
-    border-radius: 99px;
-    padding: 10px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.18s;
-    flex: 1;
-  }
-
-  .btn-back:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-  }
-
-  .btn-next {
-    border: none;
-    background: linear-gradient(135deg, #df789b, #bd4875);
-    color: #fff;
-    border-radius: 99px;
-    padding: 10px 18px;
-    font-size: 13.5px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.18s;
-    box-shadow: 0 8px 18px -8px rgba(188, 72, 117, 0.55);
-    flex: 1.15;
-  }
-
-  .btn-next:active {
-    transform: scale(0.98);
-  }
-
-  .btn-next:disabled {
-    opacity: 0.38;
-    cursor: not-allowed;
-    box-shadow: none;
-  }
-
-  /* ============ 结果页 ============ */
-  .result-hero {
-    text-align: center;
-    margin-bottom: 18px;
-  }
-
-  .result-top-tag {
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: #b47a94;
-    margin-bottom: 10px;
-    font-weight: 600;
-  }
-
-  .hero-svg {
-    width: 128px;
-    height: 128px;
-    margin: 0 auto 6px;
-    display: block;
-    filter: drop-shadow(0 12px 18px rgba(190, 110, 145, 0.2));
-  }
-
-  .result-type-name {
-    font-family: var(--serif);
-    font-size: 30px;
-    font-weight: 800;
-    color: var(--ink);
-    letter-spacing: 0.04em;
-    line-height: 1.25;
-  }
-
-  .result-code {
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: #b4869b;
-    margin-top: 3px;
-  }
-
-  .result-tagline {
-    font-size: 13.5px;
-    color: #8a566d;
-    margin: 10px 8px 14px;
-    line-height: 1.65;
-  }
-
-  .index-box {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(255, 246, 250, 0.88);
-    border: 1px solid rgba(220, 166, 192, 0.55);
-    border-radius: 22px;
-    padding: 13px 15px;
-    margin-bottom: 16px;
-  }
-
-  .index-num {
-    font-family: var(--serif);
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--rose-deep);
-    line-height: 1;
-    min-width: 68px;
-  }
-
-  .index-num small {
-    font-size: 12px;
-    font-weight: 600;
-    color: #b47a94;
-  }
-
-  .index-info {
-    flex: 1;
-  }
-
-  .index-info-title {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #8b4964;
-    margin-bottom: 4px;
-  }
-
-  .index-bar-bg {
-    height: 6px;
-    border-radius: 99px;
-    background: rgba(218, 178, 196, 0.4);
-    overflow: hidden;
-  }
-
-  .index-bar-fill {
-    height: 100%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, #f0aac2, #c85a82);
-  }
-
-  .keyword-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
-    margin-bottom: 18px;
-  }
-
-  .kw {
-    font-size: 11.5px;
-    padding: 5px 11px;
-    border-radius: 99px;
-    background: rgba(255, 255, 255, 0.78);
-    border: 1px solid rgba(218, 162, 188, 0.5);
-    color: #99516f;
-    font-weight: 600;
-  }
-
-  .section-card {
-    background: rgba(255, 255, 255, 0.66);
-    border: 1px solid rgba(232, 196, 214, 0.55);
-    border-radius: 24px;
-    padding: 16px 15px;
-    margin-bottom: 13px;
-  }
-
-  .section-title {
-    font-family: var(--serif);
-    font-size: 16px;
-    font-weight: 700;
-    color: #7a2f50;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .section-title::before {
-    content: "✦";
-    font-size: 11px;
-    color: #d5799c;
-  }
-
-  .body-text {
-    font-size: 13.5px;
-    line-height: 1.78;
-    color: #59414d;
-  }
-
-  .scene-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 8px;
-  }
-
-  .scene-item {
-    background: rgba(255, 247, 251, 0.85);
-    border-radius: 15px;
-    padding: 10px 12px;
-    border-left: 3px solid #de8ca9;
-  }
-
-  .scene-item.friend { border-left-color: #d6a56b; }
-  .scene-item.family { border-left-color: #9f8bd0; }
-
-  .scene-tag {
-    font-size: 11px;
-    font-weight: 700;
-    color: #a84b70;
-    letter-spacing: 0.04em;
-    margin-bottom: 2px;
-  }
-
-  .scene-item.friend .scene-tag { color: #9c6c2e; }
-  .scene-item.family .scene-tag { color: #6d58a4; }
-
-  .scene-text {
-    font-size: 12.8px;
-    line-height: 1.65;
-    color: #5c4450;
-  }
-
-  .growth-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .growth-list li {
-    position: relative;
-    padding-left: 22px;
-    font-size: 13px;
-    line-height: 1.68;
-    color: #57404b;
-  }
-
-  .growth-list li::before {
-    content: "0" attr(data-i);
-    position: absolute;
-    left: 0;
-    top: 2px;
-    width: 17px;
-    height: 17px;
-    border-radius: 50%;
-    background: #f8dce8;
-    color: #a84b70;
-    font-size: 9px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* 匹配模块 */
-  .match-header {
-    text-align: center;
-    margin: 20px 0 12px;
-  }
-
-  .match-header h2 {
-    font-family: var(--serif);
-    font-size: 20px;
-    color: var(--ink);
-    margin-bottom: 4px;
-  }
-
-  .match-header p {
-    font-size: 12px;
-    color: var(--muted);
-  }
-
-  .match-card {
-    background: rgba(255, 255, 255, 0.72);
-    border: 1px solid rgba(230, 186, 206, 0.58);
-    border-radius: 24px;
-    padding: 15px 14px;
-    margin-bottom: 13px;
-    position: relative;
-  }
-
-  .match-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
-
-  .match-rank {
-    font-family: var(--serif);
-    font-size: 12px;
-    font-weight: 800;
-    color: #b24b72;
-    background: #fbe6ef;
-    border-radius: 10px;
-    padding: 4px 8px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .match-svg-wrap {
-    width: 48px;
-    height: 48px;
-    flex-shrink: 0;
-  }
-
-  .match-svg-wrap svg {
-    width: 48px;
-    height: 48px;
-    display: block;
-  }
-
-  .match-title-wrap {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .match-name {
-    font-size: 15.5px;
-    font-weight: 800;
-    color: #522937;
-    line-height: 1.3;
-  }
-
-  .match-vibe {
-    font-size: 11.5px;
-    color: #a36a80;
-    margin-top: 1px;
-  }
-
-  .match-score {
-    text-align: right;
-    flex-shrink: 0;
-  }
-
-  .match-score strong {
-    font-family: var(--serif);
-    font-size: 22px;
-    color: #bd4875;
-    line-height: 1;
-  }
-
-  .match-score span {
-    display: block;
-    font-size: 10px;
-    color: #b38a9b;
-  }
-
-  .match-scenes {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    border-top: 1px dashed rgba(214, 170, 190, 0.45);
-    padding-top: 10px;
-  }
-
-  .match-scene-row {
-    display: flex;
-    gap: 8px;
-    align-items: flex-start;
-    font-size: 12.4px;
-    line-height: 1.6;
-    color: #5c4450;
-  }
-
-  .scene-badge {
-    flex-shrink: 0;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 99px;
-    margin-top: 1px;
-    background: #fae1ec;
-    color: #a94268;
-  }
-
-  .scene-badge.friend {
-    background: #f8ebd6;
-    color: #986528;
-  }
-
-  .scene-badge.family {
-    background: #ece6fa;
-    color: #6853a1;
-  }
-
-  .result-actions {
-    margin-top: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .btn-share {
-    width: 100%;
-    border-radius: 99px;
-    padding: 14px 18px;
-    border: 1.5px solid #dca2ba;
-    background: rgba(255, 255, 255, 0.78);
-    color: #a53f66;
-    font-size: 14.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .btn-again {
-    width: 100%;
-    border-radius: 99px;
-    padding: 13px 18px;
-    border: 1.5px solid rgba(196, 154, 174, 0.5);
-    background: transparent;
-    color: #8b6577;
-    font-size: 13.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .foot-note {
-    text-align: center;
-    font-size: 10.5px;
-    color: #bf9faf;
-    margin-top: 14px;
-    line-height: 1.6;
-  }
-
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .screen {
-    animation: rise 0.38s ease both;
-  }
-
-  @media (max-width: 380px) {
-    .card { padding: 22px 17px; border-radius: 28px; }
-    .cover h1 { font-size: 29px; }
-    .cover h1 .line-2 { transform: translateX(0.22em); }
-    .q-title { font-size: 18.5px; min-height: 58px; }
-    .result-type-name { font-size: 26px; }
-    .opt-btn { font-size: 13.4px; padding: 12px; }
-    .btn-back, .btn-next { font-size: 12.5px; padding: 9px 12px; }
-  }
+:root{--ink:#35242e;--soft:#6f5663;--muted:#9c7f8e;--rose:#c85a82;--deep:#a63c64;--line:rgba(196,132,160,.28);--glass:rgba(255,255,255,.76);--shadow:0 22px 55px -18px rgba(173,82,120,.28),0 6px 18px rgba(90,45,68,.06);--serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--sans);color:var(--ink);background:radial-gradient(circle at 12% 8%,rgba(255,205,224,.85),transparent 34%),radial-gradient(circle at 88% 14%,rgba(214,198,255,.55),transparent 36%),radial-gradient(circle at 50% 100%,rgba(255,224,214,.7),transparent 44%),linear-gradient(160deg,#fff8fb 0%,#fdf0f6 44%,#f6eefb 100%);display:flex;justify-content:center;padding:18px 14px 40px;line-height:1.6}
+.app{width:100%;max-width:460px}
+.card{position:relative;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.85);border-radius:34px;box-shadow:var(--shadow);padding:26px 22px;overflow:hidden}
+.hidden{display:none!important}
+.cover{text-align:center;padding:26px 20px 24px;display:flex;flex-direction:column;align-items:center}
+.cover-top{width:100%;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.12em;color:#b37d95;margin-bottom:6px}
+.cover-orb{width:100%;max-width:300px;display:block;margin:0 auto 6px}
+.cover-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:5px 13px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid rgba(214,146,178,.45);color:var(--deep);font-size:11.5px;font-weight:600;margin-bottom:12px}
+/* 封面大字：完全按截图效果居中 */
+.cover h1{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-size:36px;font-weight:700;line-height:1.26;letter-spacing:0;color:#2b2126;margin:4px auto 10px;padding:0}
+.cover h1 .l1{display:block;width:auto;text-align:center;white-space:nowrap;color:#2b2126}
+.cover h1 .l2{display:block;width:auto;text-align:center;white-space:nowrap;background:linear-gradient(90deg,#c95b7e 0%,#b96b9e 55%,#8e73c4 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.cover-sub{font-size:13.5px;color:var(--soft);line-height:1.75;margin:8px auto 16px;text-align:center}
+.cover-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:20px}
+.mini-pill{font-size:11px;color:#8f526e;background:rgba(255,255,255,.72);border:1px solid rgba(218,156,184,.42);padding:5px 10px;border-radius:99px}
+.btn-main{width:100%;border:none;border-radius:99px;padding:15px 22px;background:linear-gradient(135deg,#df789b,#bd4875);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 14px 28px -10px rgba(188,72,117,.55)}
+.btn-main:active{transform:scale(.98)}
+.cover-foot{margin-top:14px;font-size:11px;color:#b595a4;text-align:center}
+/* 题目页 */
+.quiz-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.quiz-label{font-size:12px;color:var(--muted);font-weight:600}
+.quiz-count{font-size:12px;color:var(--deep);font-weight:700;background:rgba(255,255,255,.75);padding:3px 10px;border-radius:99px;border:1px solid var(--line)}
+.progress-track{height:7px;border-radius:99px;background:rgba(214,176,194,.35);overflow:hidden;margin-bottom:20px}
+.progress-fill{height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,#e7a1ba,#c85a82,#9d72c2);transition:width .3s}
+.q-number{font-family:var(--serif);font-size:13px;font-weight:700;color:var(--rose);letter-spacing:.12em;margin-bottom:6px}
+.q-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.48;margin-bottom:18px;min-height:64px}
+.options{display:flex;flex-direction:column;gap:11px}
+.opt-btn{width:100%;border:1.5px solid rgba(218,170,192,.55);background:rgba(255,255,255,.72);border-radius:22px;padding:13px 14px;display:flex;align-items:flex-start;gap:11px;text-align:left;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.55}
+.opt-btn.selected{border-color:var(--rose);background:#fff3f8;box-shadow:0 0 0 3px rgba(200,90,130,.1)}
+.opt-key{width:23px;height:23px;border-radius:50%;background:#f8dfe9;color:var(--deep);font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.opt-btn.selected .opt-key{background:var(--rose);color:#fff}
+.quiz-tip{text-align:center;font-size:11.5px;color:#b08e9d;margin-top:14px}
+.quiz-footer{display:flex;gap:10px;margin-top:10px;padding-top:14px;border-top:1px dashed rgba(204,150,176,.4)}
+.btn-back,.btn-next{flex:1;border-radius:99px;padding:10px 14px;font-size:13.5px;font-weight:700;cursor:pointer}
+.btn-back{border:1.5px solid rgba(202,152,178,.55);background:rgba(255,255,255,.6);color:#8a5b70}
+.btn-back:disabled{opacity:.35;cursor:not-allowed}
+.btn-next{border:none;background:linear-gradient(135deg,#df789b,#bd4875);color:#fff;box-shadow:0 8px 18px -8px rgba(188,72,117,.55)}
+.btn-next:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+/* 结果页 */
+.result-hero{text-align:center;margin-bottom:18px}
+.result-top-tag{font-size:11px;letter-spacing:.14em;color:#b47a94;margin-bottom:8px;font-weight:600}
+.hero-svg{width:124px;height:124px;margin:0 auto 6px;display:block}
+.result-type-name{font-family:var(--serif);font-size:30px;font-weight:800;line-height:1.25}
+.result-code{font-size:11px;letter-spacing:.16em;color:#b4869b;margin-top:3px}
+.result-tagline{font-size:13.5px;color:#8a566d;margin:10px 8px 14px;line-height:1.65}
+.index-box{display:flex;align-items:center;gap:12px;background:rgba(255,246,250,.88);border:1px solid rgba(220,166,192,.55);border-radius:22px;padding:13px 15px;margin-bottom:16px}
+.index-num{font-family:var(--serif);font-size:32px;font-weight:800;color:var(--deep);line-height:1;min-width:68px}
+.index-num small{font-size:12px;color:#b47a94}
+.index-info{flex:1}
+.index-info-title{font-size:12.5px;font-weight:700;color:#8b4964;margin-bottom:4px}
+.index-bar-bg{height:6px;border-radius:99px;background:rgba(218,178,196,.4);overflow:hidden}
+.index-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#f0aac2,#c85a82)}
+.keyword-row{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-bottom:18px}
+.kw{font-size:11.5px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.78);border:1px solid rgba(218,162,188,.5);color:#99516f;font-weight:600}
+.section-card{background:rgba(255,255,255,.66);border:1px solid rgba(232,196,214,.55);border-radius:24px;padding:15px 14px;margin-bottom:13px}
+.section-title{font-family:var(--serif);font-size:16px;font-weight:700;color:#7a2f50;margin-bottom:9px}
+.section-title::before{content:"✦ ";font-size:11px;color:#d5799c}
+.body-text{font-size:13.5px;line-height:1.78;color:#59414d}
+.scene-grid{display:flex;flex-direction:column;gap:8px}
+.scene-item{background:rgba(255,247,251,.85);border-radius:15px;padding:10px 12px;border-left:3px solid #de8ca9}
+.scene-item.fr{border-left-color:#d6a56b}
+.scene-item.fa{border-left-color:#9f8bd0}
+.scene-tag{font-size:11px;font-weight:700;color:#a84b70;margin-bottom:2px}
+.scene-item.fr .scene-tag{color:#9c6c2e}
+.scene-item.fa .scene-tag{color:#6d58a4}
+.scene-text{font-size:12.8px;line-height:1.65;color:#5c4450}
+.growth-list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.growth-list li{position:relative;padding-left:22px;font-size:13px;line-height:1.68;color:#57404b}
+.growth-list li::before{content:"0" attr(data-i);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:#f8dce8;color:#a84b70;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.match-header{text-align:center;margin:20px 0 12px}
+.match-header h2{font-family:var(--serif);font-size:20px;margin-bottom:4px}
+.match-header p{font-size:12px;color:var(--muted)}
+.match-card{background:rgba(255,255,255,.72);border:1px solid rgba(230,186,206,.58);border-radius:24px;padding:15px 14px;margin-bottom:13px}
+.match-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.match-rank{font-family:var(--serif);font-size:12px;font-weight:800;color:#b24b72;background:#fbe6ef;border-radius:10px;padding:4px 8px;flex-shrink:0}
+.match-svg-wrap{width:48px;height:48px;flex-shrink:0}
+.match-svg-wrap svg{width:48px;height:48px;display:block}
+.match-title-wrap{flex:1;min-width:0}
+.match-name{font-size:15.5px;font-weight:800;color:#522937}
+.match-vibe{font-size:11.5px;color:#a36a80}
+.match-score{text-align:right;flex-shrink:0}
+.match-score strong{font-family:var(--serif);font-size:22px;color:#bd4875;line-height:1}
+.match-score span{display:block;font-size:10px;color:#b38a9b}
+.match-scenes{display:flex;flex-direction:column;gap:7px;border-top:1px dashed rgba(214,170,190,.45);padding-top:10px}
+.match-scene-row{display:flex;gap:8px;align-items:flex-start;font-size:12.4px;line-height:1.6;color:#5c4450}
+.scene-badge{flex-shrink:0;font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;margin-top:1px;background:#fae1ec;color:#a94268}
+.scene-badge.fr{background:#f8ebd6;color:#986528}
+.scene-badge.fa{background:#ece6fa;color:#6853a1}
+.result-actions{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.btn-share,.btn-again{width:100%;border-radius:99px;padding:13px 18px;font-weight:700;cursor:pointer}
+.btn-share{border:1.5px solid #dca2ba;background:rgba(255,255,255,.78);color:#a53f66;font-size:14.5px}
+.btn-again{border:1.5px solid rgba(196,154,174,.5);background:transparent;color:#8b6577;font-size:13.5px}
+.foot-note{text-align:center;font-size:10.5px;color:#bf9faf;margin-top:14px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.screen{animation:rise .38s ease both}
+@media(max-width:380px){.card{padding:22px 17px;border-radius:28px}.cover h1{font-size:31px}.q-title{font-size:18.5px;min-height:58px}.result-type-name{font-size:26px}}
 </style>
 </head>
 <body>
 <div class="app">
+<section class="card cover screen" id="coverScreen">
+  <div class="cover-top"><span>✦ 情感星图档案</span><span>12系 · 3关系</span></div>
+  <svg class="cover-orb" viewBox="0 0 320 200" fill="none">
+    <defs>
+      <radialGradient id="og" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff" stop-opacity=".95"/><stop offset="45%" stop-color="#ffd3e5" stop-opacity=".75"/><stop offset="100%" stop-color="#d8b4f8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f3a6c2"/><stop offset="100%" stop-color="#b95a84"/></linearGradient>
+      <linearGradient id="p2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#cdb9fa"/><stop offset="100%" stop-color="#8363bd"/></linearGradient>
+      <linearGradient id="p3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffd9c8"/><stop offset="100%" stop-color="#d98c8c"/></linearGradient>
+    </defs>
+    <circle cx="160" cy="102" r="86" fill="url(#og)"/>
+    <ellipse cx="160" cy="104" rx="126" ry="56" transform="rotate(-14 160 104)" stroke="#d79bb7" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="3 6"/>
+    <ellipse cx="160" cy="104" rx="94" ry="74" transform="rotate(22 160 104)" stroke="#b49ae0" stroke-opacity=".48" stroke-width="1.2"/>
+    <ellipse cx="160" cy="104" rx="146" ry="36" transform="rotate(8 160 104)" stroke="#e7b7c9" stroke-opacity=".45"/>
+    <circle cx="160" cy="102" r="26" fill="url(#p1)" opacity=".92"/>
+    <circle cx="152" cy="94" r="8" fill="#fff" opacity=".35"/>
+    <circle cx="65" cy="76" r="9" fill="url(#p2)"/>
+    <circle cx="256" cy="72" r="10" fill="url(#p3)"/>
+    <circle cx="242" cy="132" r="6.5" fill="#f6b9d2"/>
+    <circle cx="86" cy="136" r="7" fill="#c9b3f2"/>
+    <circle cx="198" cy="40" r="4.5" fill="#e58fb0"/>
+    <circle cx="118" cy="46" r="3.8" fill="#a98ad9"/>
+  </svg>
+  <div class="cover-eyebrow">✦ 十二系情感引力场 ✦</div>
+  <h1>
+    <span class="l1">你是什么</span>
+    <span class="l2">情感人设?</span>
+  </h1>
+  <p class="cover-sub">不是简单测性格，而是看见你在关系里的引力方向。<br>测完给出专属人设，以及最匹配的三种情感人设。</p>
+  <div class="cover-pills">
+    <span class="mini-pill">12道情境题</span>
+    <span class="mini-pill">12系情感人设</span>
+    <span class="mini-pill">爱情/友情/亲情</span>
+    <span class="mini-pill">前3匹配解析</span>
+  </div>
+  <button class="btn-main" id="startBtn">进入情感引力场 →</button>
+  <div class="cover-foot">仅作情绪观察与关系参考，不构成心理诊断</div>
+</section>
 
-  <!-- 封面 -->
-  <section class="card cover screen" id="coverScreen">
-    <div class="cover-top">
-      <span>✦ 情感星图档案</span>
-      <span>12系 · 3关系</span>
+<section class="card hidden" id="quizScreen">
+  <div class="quiz-head"><div class="quiz-label">情感引力测试</div><div class="quiz-count" id="quizCount">01 / 12</div></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="q-number" id="qNumber">QUESTION 01</div>
+  <div class="q-title" id="qTitle"></div>
+  <div class="options" id="optionsBox"></div>
+  <div class="quiz-tip" id="quizTip">先选一个最贴近你的选项，再点下一步</div>
+  <div class="quiz-footer">
+    <button class="btn-back" id="prevBtn" disabled>← 返回上一步</button>
+    <button class="btn-next" id="nextBtn" disabled>下一步 →</button>
+  </div>
+</section>
+
+<section class="hidden" id="resultScreen">
+  <div class="card">
+    <div class="result-hero">
+      <div class="result-top-tag">✦ 你的情感人设档案 ✦</div>
+      <div id="resultHeroSvg"></div>
+      <div class="result-type-name" id="resultTypeName"></div>
+      <div class="result-code" id="resultCode"></div>
+      <div class="result-tagline" id="resultTagline"></div>
     </div>
-
-    <svg class="cover-orb" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="orbGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.95"/>
-          <stop offset="45%" stop-color="#ffd3e5" stop-opacity="0.75"/>
-          <stop offset="100%" stop-color="#d8b4f8" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="planet1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#f3a6c2"/>
-          <stop offset="100%" stop-color="#b95a84"/>
-        </linearGradient>
-        <linearGradient id="planet2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#cdb9fa"/>
-          <stop offset="100%" stop-color="#8363bd"/>
-        </linearGradient>
-        <linearGradient id="planet3" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffd9c8"/>
-          <stop offset="100%" stop-color="#d98c8c"/>
-        </linearGradient>
-      </defs>
-      <circle cx="160" cy="102" r="86" fill="url(#orbGlow)"/>
-      <ellipse cx="160" cy="104" rx="126" ry="56" transform="rotate(-14 160 104)" stroke="#d79bb7" stroke-opacity="0.55" stroke-width="1.2" stroke-dasharray="3 6"/>
-      <ellipse cx="160" cy="104" rx="94" ry="74" transform="rotate(22 160 104)" stroke="#b49ae0" stroke-opacity="0.48" stroke-width="1.2"/>
-      <ellipse cx="160" cy="104" rx="146" ry="36" transform="rotate(8 160 104)" stroke="#e7b7c9" stroke-opacity="0.45" stroke-width="1"/>
-
-      <circle cx="160" cy="102" r="26" fill="url(#planet1)" opacity="0.92"/>
-      <circle cx="152" cy="94" r="8" fill="#fff" opacity="0.35"/>
-      <path d="M160 86 C166 92 166 96 160 102 C154 96 154 92 160 86Z" fill="#fff" opacity="0.85"/>
-      <circle cx="160" cy="108" r="4.5" fill="#fff" opacity="0.7"/>
-
-      <circle cx="65" cy="76" r="9" fill="url(#planet2)"/>
-      <circle cx="256" cy="72" r="10" fill="url(#planet3)"/>
-      <circle cx="242" cy="132" r="6.5" fill="#f6b9d2"/>
-      <circle cx="86" cy="136" r="7" fill="#c9b3f2"/>
-      <circle cx="198" cy="40" r="4.5" fill="#e58fb0"/>
-      <circle cx="118" cy="46" r="3.8" fill="#a98ad9"/>
-
-      <circle cx="42" cy="30" r="1.6" fill="#d38ba9"/>
-      <circle cx="284" cy="36" r="1.8" fill="#b99be2"/>
-      <circle cx="34" cy="154" r="1.5" fill="#e2b2c6"/>
-      <circle cx="288" cy="160" r="1.5" fill="#d3a0ba"/>
-    </svg>
-
-    <div class="cover-eyebrow">✦ 十二系情感引力场 ✦</div>
-    <h1>
-      <span class="line line-1">你是什么</span>
-      <span class="line line-2">情感人设？</span>
-    </h1>
-    <p class="cover-sub">
-      不是简单测性格，而是看见你在关系里的引力方向。<br>
-      测完会给出你的专属人设，以及最匹配的三种情感人设。
-    </p>
-
-    <div class="cover-pills">
-      <span class="mini-pill">12道情境题</span>
-      <span class="mini-pill">12系情感人设</span>
-      <span class="mini-pill">爱情 / 友情 / 亲情</span>
-      <span class="mini-pill">前3匹配解析</span>
+    <div class="index-box">
+      <div class="index-num" id="indexNum">0<small>/100</small></div>
+      <div class="index-info">
+        <div class="index-info-title" id="indexTitle">引力浓度</div>
+        <div class="index-bar-bg"><div class="index-bar-fill" id="indexFill" style="width:60%"></div></div>
+      </div>
     </div>
-
-    <button class="btn-main" id="startBtn">进入情感引力场 →</button>
-    <div class="cover-foot">仅作情绪观察与关系参考，不构成心理诊断</div>
-  </section>
-
-  <!-- 测试页 -->
-  <section class="card hidden" id="quizScreen">
-    <div class="quiz-head">
-      <div class="quiz-label">情感引力测试</div>
-      <div class="quiz-count" id="quizCount">01 / 12</div>
+    <div class="keyword-row" id="keywordRow"></div>
+    <div class="section-card"><div class="section-title">你的人设底色</div><div class="body-text" id="portraitText"></div></div>
+    <div class="section-card">
+      <div class="section-title">在三种关系里的你</div>
+      <div class="scene-grid">
+        <div class="scene-item"><div class="scene-tag">爱情里</div><div class="scene-text" id="loveText"></div></div>
+        <div class="scene-item fr"><div class="scene-tag">友情里</div><div class="scene-text" id="friendText"></div></div>
+        <div class="scene-item fa"><div class="scene-tag">亲情里</div><div class="scene-text" id="familyText"></div></div>
+      </div>
     </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progressFill"></div>
+    <div class="section-card"><div class="section-title">隐藏面与内耗点</div><div class="body-text" id="shadowText"></div></div>
+    <div class="section-card"><div class="section-title">给你的三个小提醒</div><ul class="growth-list" id="growthList"></ul></div>
+    <div class="match-header"><h2>与你最匹配的 3 种人设</h2><p>不只看合不合，更看你们在三种关系里怎么接住彼此</p></div>
+    <div id="matchList"></div>
+    <div class="result-actions">
+      <button class="btn-share" id="shareBtn">📋 复制我的结果文案</button>
+      <button class="btn-again" id="againBtn">再测一次</button>
     </div>
-
-    <div class="q-number" id="qNumber">QUESTION 01</div>
-    <div class="q-title" id="qTitle"></div>
-    <div class="options" id="optionsBox"></div>
-
-    <div class="quiz-tip" id="quizTip">先选一个最贴近你的选项，再点下一步</div>
-
-    <div class="quiz-footer">
-      <button class="btn-back" id="prevBtn" disabled>← 返回上一步</button>
-      <button class="btn-next" id="nextBtn" disabled>下一步 →</button>
-    </div>
-  </section>
-
-  <!-- 结果页 -->
-  <section class="hidden" id="resultScreen">
-    <div class="card" id="resultMainCard">
-      <div class="result-hero">
-        <div class="result-top-tag">✦ 你的情感人设档案 ✦</div>
-        <div id="resultHeroSvg"></div>
-        <div class="result-type-name" id="resultTypeName"></div>
-        <div class="result-code" id="resultCode"></div>
-        <div class="result-tagline" id="resultTagline"></div>
-      </div>
-
-      <div class="index-box">
-        <div class="index-num" id="indexNum">0<small>/100</small></div>
-        <div class="index-info">
-          <div class="index-info-title" id="indexTitle">引力浓度</div>
-          <div class="index-bar-bg">
-            <div class="index-bar-fill" id="indexFill" style="width: 60%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="keyword-row" id="keywordRow"></div>
-
-      <div class="section-card">
-        <div class="section-title">你的人设底色</div>
-        <div class="body-text" id="portraitText"></div>
-      </div>
-
-      <div class="section-card">
-        <div class="section-title">在三种关系里的你</div>
-        <div class="scene-grid">
-          <div class="scene-item">
-            <div class="scene-tag">爱情里</div>
-            <div class="scene-text" id="loveText"></div>
-          </div>
-          <div class="scene-item friend">
-            <div class="scene-tag">友情里</div>
-            <div class="scene-text" id="friendText"></div>
-          </div>
-          <div class="scene-item family">
-            <div class="scene-tag">亲情里</div>
-            <div class="scene-text" id="familyText"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-card">
-        <div class="section-title">隐藏面与内耗点</div>
-        <div class="body-text" id="shadowText"></div>
-      </div>
-
-      <div class="section-card">
-        <div class="section-title">给你的三个小提醒</div>
-        <ul class="growth-list" id="growthList"></ul>
-      </div>
-
-      <div class="match-header">
-        <h2>与你最匹配的 3 种人设</h2>
-        <p>不只看合不合，更看你们在三种关系里怎么接住彼此</p>
-      </div>
-
-      <div id="matchList"></div>
-
-      <div class="result-actions">
-        <button class="btn-share" id="shareBtn">📋 复制我的结果文案</button>
-        <button class="btn-again" id="againBtn">再测一次</button>
-      </div>
-
-      <div class="foot-note">关系不是判卷，匹配度只是理解彼此的一个视角。</div>
-    </div>
-  </section>
-
+    <div class="foot-note">关系不是判卷，匹配度只是理解彼此的一个视角。</div>
+  </div>
+</section>
 </div>
 
 <script>
-(function() {
-  const TYPES = {
-    gravity: {
-      name: "重力系",
-      code: "GRAVITY · 引力核",
-      symbol: "◉",
-      c1: "#efa2be",
-      c2: "#b64b75",
-      indexLabel: "引力浓度",
-      tagline: "认定了就把重心放过去，认真到有点沉，但也是真的想和你走得远。",
-      keywords: ["专一扎根", "高承诺感", "怕落空"],
-      portrait: "你一旦确认一段关系，就很难用随便的态度对待。你会把很多注意力、情绪和未来想象悄悄押在对方身上。你并不喜欢控制谁，只是你给出去的认真很重，所以也需要清晰的回应来确认自己没有悬空。",
-      love: "爱得深、专注度高，希望彼此是坚定选择。你很难接受暧昧和模糊，一旦反馈变慢，就会在脑子里反复确认关系还稳不稳。",
-      friend: "对认定的朋友很有长期责任感，会记挂对方的重要节点。也容易因为对方有了新的重心而产生悄悄的比较和失落。",
-      family: "在家庭里常是那个认真担责、希望把关系经营好的角色。但因为重心重，偶尔会把家人的情绪也一起扛起来。",
-      shadow: "最大的内耗是「把认真的重量全压在结果上」。对方一冷淡，你容易从“我很在意”滑向“是不是我不够好”，越想越沉。",
-      growth: [
-        "把确认感拆小：不必用一次彻底证明来换安全感，可以约定具体、可执行的回应方式。",
-        "把一部分重心收回来：保留自己的节奏、朋友和目标，不把全部支点放在同一段关系上。",
-        "当你觉得沉重时，直接说“我需要一个明确回应”，比独自推演更保护关系。"
-      ],
-      topMatches: [
-        {
-          id: "guardian",
-          score: 94,
-          vibe: "双向兜底的稳定同盟",
-          love: "一个愿意扎根承诺，一个习惯稳定托底，安全感容易闭环；注意别把照顾变成替对方做决定。",
-          friendship: "你们都是能长期在场的人，彼此靠谱、不轻易消失，是那种越处越安心的朋友。",
-          family: "家庭里容易形成“负责任二人组”，但要防止两个人都太能扛，反而没人说累。"
-        },
-        {
-          id: "solar",
-          score: 89,
-          vibe: "稳定内核遇上主动发光",
-          love: "你的认真给了恒星系踏实的落点，对方的直球与热情能照亮你的不确定；你需要学会接住赞美。",
-          friendship: "一个重承诺，一个愿意主动创造气氛，友情不会冷场，也不会只剩责任。",
-          family: "亲情里一个托底、一个暖场，关系不至于太严肃，但你要允许对方用轻松的方式爱你。"
-        },
-        {
-          id: "abyss",
-          score: 85,
-          vibe: "重量相近的静默共振",
-          love: "你们都很在意，只是你更外显确认，对方更内收。给彼此一个“我还在”的信号，就能稳住。",
-          friendship: "不必天天热闹，却在关键节点彼此记得；但要防止都憋着不说，让误会慢慢积灰。",
-          family: "亲情里容易变成沉默的相互牵挂，试着把“我其实很在乎”说出口，会松动很多。"
-        }
-      ]
-    },
+(function(){
+const T = {
+  gravity:{name:"重力系",code:"GRAVITY · 引力核",symbol:"◉",c1:"#efa2be",c2:"#b64b75",idx:"引力浓度",tag:"认定了就把重心放过去，认真到有点沉，也是真的想走得远。",kws:["专一扎根","高承诺感","怕落空"],
+    portrait:"一旦确认关系就很难随便对待，会把注意力、情绪和未来想象押在对方身上。你不是想控制，只是认真很重，需要清晰回应来确认自己没有悬空。",
+    love:"爱得深且专注，希望彼此是坚定选择，很难接受暧昧模糊，反馈一慢就会反复确认关系。",
+    friend:"对认定的朋友有长期责任感，会记挂重要节点，也容易因对方有新重心而悄悄比较失落。",
+    family:"家庭里常是认真担责、想把关系经营好的人，但也容易把家人的情绪一起扛。",
+    shadow:"内耗在于把认真的重量全压在结果上。对方一冷淡，就容易从“我很在意”滑向“是不是我不够好”。",
+    growth:["把确认感拆小，约定具体可执行的回应方式。","收回一部分重心，保留自己的节奏与支点。","直接说“我需要一个明确回应”，比独自推演更稳。"],
+    matches:[
+      {id:"guardian",sc:94,vb:"双向兜底的稳定同盟",lo:"一个扎根承诺，一个稳定托底，安全感易闭环，注意别把照顾变成替对方做决定。",fr:"都能长期在场、靠谱不消失，越处越安心。",fa:"容易形成负责任二人组，但要防止都太能扛没人喊累。"},
+      {id:"solar",sc:89,vb:"稳定内核遇上主动发光",lo:"你的认真给恒星系踏实落点，对方的直球能照亮你的不确定。",fr:"一个重承诺一个造气氛，友情不冷场也不只剩责任。",fa:"一个托底一个暖场，关系不严肃，但你要允许对方用轻松方式爱你。"},
+      {id:"abyss",sc:85,vb:"重量相近的静默共振",lo:"都很在意，你外显确认，对方内收，给彼此“我还在”的信号就能稳。",fr:"不必天天热闹，关键节点彼此记得，但别都憋着不说。",fa:"容易变成沉默相互牵挂，把“我很在乎”说出口会松动很多。"}
+    ]},
+  buoyancy:{name:"浮力系",code:"BUOYANCY · 云上舟",symbol:"◌",c1:"#b8dcf5",c2:"#669fc9",idx:"松弛指数",tag:"爱得轻盈、留得住空间，不绑人也不喜欢被绑，但松弛不等于不在意。",kws:["空间感","顺其自然","怕窒息"],
+    portrait:"你重视关系里的呼吸感，不喜欢频繁确认与互相捆绑。别人可能误以为你不够上心，其实你把在意放在不打扰、不逼迫里。",
+    love:"需要自由与信任并存，占有欲太强会让你后退，对方稳定出现时你其实很愿意长久。",
+    friend:"相处不累，不查岗不要求秒回，也不因对方有新朋友就紧张。",
+    family:"不喜欢被过度干涉，也倾向给家人空间，但容易被长辈误读为不够亲。",
+    shadow:"内耗在于用松弛掩饰在意。明明有点失落却说无所谓，久了对方真的以为你不在乎。",
+    growth:["关键节点主动落地，给一次明确的“我在”。","把需要空间说清楚，而不是突然消失。","允许自己承认在意，不必演成毫无波澜。"],
+    matches:[
+      {id:"observer",sc:93,vb:"边界清爽的平行星系",lo:"都尊重空间不消耗，记得偶尔加点温度防太像室友。",fr:"各忙各的也能随时接上话，不绑架不内耗。",fa:"彼此懂分寸，但别把尊重变成不表达。"},
+      {id:"island",sc:88,vb:"各自独立、零压迫陪伴",lo:"都习惯独处，安静不累，需定期确认仍在这段关系里。",fr:"很久不联系也还是熟人，适合不追问不施压的友情。",fa:"都尊重空间，但要防各过各的让亲近感变淡。"},
+      {id:"solar",sc:84,vb:"一个供空间，一个给温度",lo:"对方主动让你被照亮，你让TA不紧绷，记得及时回应热情。",fr:"一个组织一个不扫兴，很互补。",fa:"一个暖场一个松弛，气氛柔和，但偶尔要表达肯定。"}
+    ]},
+  abyss:{name:"深海系",code:"ABYSS · 静默潮",symbol:"≈",c1:"#9fb6e8",c2:"#4c5f9e",idx:"深海浓度",tag:"情绪藏得很深，不说不是不在意，只是不知道怎么说，或者怕说了更重。",kws:["内敛深情","慢热","独自消化"],
+    portrait:"你习惯先把感受放心里自己过一遍，表面平静，其实对关系细节很敏感。不是没需求，而是开口前会权衡会不会麻烦别人。",
+    love:"很深情但表达慢，容易把在意藏成沉默让对方误以为冷淡，其实你需要安全空间才敢说。",
+    friend:"对朋友忠诚，不常主动诉苦，但会记住对方的好，最容易出现“我很在意但没说”。",
+    family:"家里常是安静懂事的那一个，沉默久了容易双方都委屈。",
+    shadow:"内耗在于不说却期待被懂。你希望对方看见暗涌，但对方未必有深海雷达，于是更失望。",
+    growth:["低门槛表达：“我有点闷，晚点想和你说一句”。","给重要的人一份深海说明书：沉默不等于不在乎。","别用完全不说测试对方，懂需要一点提示。"],
+    matches:[
+      {id:"aurora",sc:92,vb:"静默深海与细腻极光",lo:"TA的敏锐能捕捉你没说出口的情绪，你会被看见，记得给TA明确回应。",fr:"一个安静收纳一个细腻感知，容易精神默契，偶尔说破更好。",fa:"极光系家人更能读懂你的沉默，关系会软很多。"},
+      {id:"guardian",sc:88,vb:"稳定港湾接住暗涌",lo:"稳定与行动感让你慢慢敢依赖，试着说“我其实需要你”。",fr:"不会因你话少就走开，适合长久踏实友情。",fa:"家庭里能托底，但别用沉默抵抗关心。"},
+      {id:"gravity",sc:85,vb:"同有重量的认真关系",lo:"都认真，只是TA要确认你习惯收着，建立固定的关系回声很关键。",fr:"都珍惜长久关系，防比较心加沉默叠加成距离。",fa:"都重感情，试着把在意从行动翻译成语言。"}
+    ]},
+  solar:{name:"恒星系",code:"SOLAR · 小太阳",symbol:"☀",c1:"#ffd08a",c2:"#d9783f",idx:"光热指数",tag:"愿意主动给温度、给回应、给热闹，也希望自己的光不是被当成理所当然。",kws:["主动发光","热情直球","怕被消耗"],
+    portrait:"你常是带动气氛、主动关心、愿意先迈一步的人，不喜欢冷处理与猜来猜去。但你也会累，需要明确回声而不是只享受你的暖。",
+    love:"坦荡直接，愿意表达和创造仪式感，最怕热情被泼冷水或长期单向输出。",
+    friend:"朋友里的气氛组和撑腰者，主动组局安慰庆祝，也希望被同样认真对待。",
+    family:"家里常是缓和气氛、主动联络的人，容易承担让家里热闹起来的角色。",
+    shadow:"内耗在于把不被回应误读成自己不够好，一边委屈一边加码付出，最后突然耗尽。",
+    growth:["付出前先看回声，把主动分给值得的人。","直接说“我今天也需要被接住”。","允许自己关机充电，不必永远当气氛负责人。"],
+    matches:[
+      {id:"buoyancy",sc:90,vb:"太阳有地方照，云也有地方飘",lo:"热度遇上松弛不紧绷，但要接受对方表达没那么浓烈。",fr:"一个主动一个不扫兴，舒服玩伴，别把松弛当冷淡。",fa:"你带温度TA降焦虑，多确认彼此的在意方式。"},
+      {id:"vine",sc:87,vb:"被需要让光有回声",lo:"对方给你强烈被需要感，但要防长期变成单方面兜底。",fr:"TA信任你愿意找你，热情有意义，但也需要边界。",fa:"容易形成你照亮对方依赖，记得鼓励独立也照顾自己。"},
+      {id:"observer",sc:84,vb:"热忱与冷静互相校准",lo:"清醒系稳定让你安心，但别逼TA用热烈方式表达。",fr:"一个热场一个提醒，互补不易失控。",fa:"一个给温度一个给判断，关系更稳，多给情绪肯定。"}
+    ]},
+  aurora:{name:"极光系",code:"AURORA · 浪漫幻",symbol:"✧",c1:"#d9b3ff",c2:"#b271d4",idx:"灵感光谱",tag:"感受力很强，关系里要有心动、有细节、有被读懂的瞬间，受不了粗糙的敷衍。",kws:["高敏感","浪漫细节","精神共鸣"],
+    portrait:"你对关系质感很敏感，在意语气细节氛围，脑中有丰富画面，能把普通时刻变特别。你需要的不只是在一起，而是精神上被看见。",
+    love:"需要浪漫与共鸣，不喜欢被粗暴否定感受，一旦觉得不懂你会迅速低落。",
+    friend:"很会制造仪式感、记得小细节，也希望对方尊重你的敏感而不是笑你矫情。",
+    family:"可能比家人更细腻，容易因直白受伤，但也很会照顾情绪氛围。",
+    shadow:"内耗在于把感受不被接住放大成不被爱，丰富感知生成高期待，再被现实落差刺痛。",
+    growth:["把模糊期待翻译成具体请求，比如“今天想听一句肯定”。","区分敏感与事实：是对方拒绝还是我补全了剧本。","找审美出口，别把全部精神需求压在一个人身上。"],
+    matches:[
+      {id:"abyss",sc:92,vb:"精神波段对得上的静默与光",lo:"深海能稳稳接住你的细腻，你也能感知TA没说出口的在意。",fr:"一个细腻一个沉得住气，互为树洞和灵感来源。",fa:"更能读懂沉默家人的爱，但别过度脑补。"},
+      {id:"observer",sc:86,vb:"理性经纬接住感性光谱",lo:"TA帮你稳住情绪海啸，但要接受不一定浪漫。",fr:"一个感受一个分析，聊天有层次帮情绪落地。",fa:"能减少你的内耗，但别把理性当冷漠。"},
+      {id:"tide",sc:83,vb:"同样绚烂多变的潮汐",lo:"都有起伏和浪漫需求易心动，需要建立冲突后修复机制。",fr:"一起玩有审美共鸣，但防互相放大敏感。",fa:"都重感受气氛丰富，注意别把情绪浪涌甩给彼此。"}
+    ]},
+  guardian:{name:"守护系",code:"GUARDIAN · 避风港",symbol:"❖",c1:"#a9dfc8",c2:"#4c9a7e",idx:"托底指数",tag:"习惯替重要的人兜底、扛事、稳住局面，累了也不太说，怕一松手对方就掉下去。",kws:["责任感","稳定托底","边界易透支"],
+    portrait:"你是让人安心的存在，遇事不慌愿意承担，表达在意很实在：解决问题、留后路、关键时刻出现。但容易活成承重墙，忘了自己也需要被照顾。",
+    love:"给的是稳定可靠长期感，不玩虚的，但注意别把伴侣的事全揽成自己的责任。",
+    friend:"朋友遇事第一个想到你，你也很愿意帮，长期当兜底的人容易累还不好意思开口。",
+    family:"家里常是操心协调兜事的那一个，责任自然，也最容易积压疲惫。",
+    shadow:"内耗在于用承担代替表达，很少说“我也需要”，一边付出一边疲惫，最后可能突然心冷。",
+    growth:["把“我帮你做”换成“你需要我怎么做”。","练习说出一次自己的需要。","设边界：负责不等于所有事都归你。"],
+    matches:[
+      {id:"gravity",sc:94,vb:"责任感与承诺感同频",lo:"一个托底一个扎根稳定度高，注意别把关爱变控制。",fr:"都靠谱长期在场，能一起扛事，也要偶尔轻松。",fa:"稳固担当组合，但允许彼此脆弱。"},
+      {id:"vine",sc:89,vb:"照顾与被需要的天然咬合",lo:"对方依赖信任你，你也有被需要感，防失衡成单向照顾。",fr:"TA愿意找你你也会护着，但别永远替TA兜底。",fa:"照顾感很强，别把爱变成替对方做所有决定。"},
+      {id:"abyss",sc:88,vb:"看得见沉默里的付出",lo:"深海不多说但都记得，你被珍惜，也要主动问真实需求。",fr:"一个做实事一个安静记得，别都憋着不说。",fa:"你兜底对方记情，要防沉默积攒。"}
+    ]},
+  vine:{name:"依赖系",code:"VINE · 藤蔓星",symbol:"❀",c1:"#f6c2d2",c2:"#cf6f92",idx:"连接指数",tag:"很需要连接感与被确认，柔软、愿意分享，把重要的人当成情绪落点。",kws:["高连接需求","柔软粘人","渴望确认"],
+    portrait:"你很自然把对方放得很近，愿意分享日常、寻求回应。不是想控制，只是连接感直接影响情绪：及时回复能安心，沉默也会反复想很多。",
+    love:"需要频繁确认和陪伴感，对方稳定回应时你会很甜很忠诚。",
+    friend:"重视朋友，想第一时间分享喜怒哀乐，对方突然冷下来你会很敏感。",
+    family:"需要明确关心和认可，容易因忽略低落，但也很愿意贴近。",
+    shadow:"内耗在于把对方回应当成自我价值晴雨表，回应一少就慌，越抓紧越给对方压力。",
+    growth:["分散支点：保留朋友、兴趣和小成就感。","练习延迟确认，把需要安心换成简短直接的表达。","区分事实和脑内补全，没及时回不等于不爱你。"],
+    matches:[
+      {id:"guardian",sc:93,vb:"藤蔓有支架，安全感充足",lo:"稳定可靠很能接住你，注意别把所有情绪重量都交给TA。",fr:"TA照顾你记得你的事，你也依赖这份温暖，记得回馈体谅。",fa:"有靠山关系温暖，也要鼓励自己一步步独立。"},
+      {id:"solar",sc:88,vb:"被温暖回应，情绪有落点",lo:"主动热烈让你感到被重视，别把付出当理所当然。",fr:"TA主动找你带动气氛，记得关心TA累不累。",fa:"温暖感强，但恒星系会累，你要主动给回声。"},
+      {id:"buoyancy",sc:82,vb:"松弛云朵带藤蔓透气",lo:"松弛缓解紧绷，但要接受不那么高频确认并明确说需求。",fr:"一粘一松能互补，约定联系节奏减少误读。",fa:"对方给空间你给亲近，协商边界更轻松。"}
+    ]},
+  landmine:{name:"地雷系",code:"LANDMINE · 暗火脉冲",symbol:"⚡",c1:"#ffb7b2",c2:"#d95358",idx:"敏感脉冲",tag:"高度敏锐、一点冷淡就能触发整套警报，嘴硬易炸，炸完又常常自责。",kws:["高敏感防御","嘴硬心软","怕被敷衍"],
+    portrait:"你对态度变化特别灵敏，不是想闹，而是冷落会自动触发“我是不是不被重视”的警报。表面强硬内心渴望安抚，炸完比谁都内耗。",
+    love:"难忍敷衍忽冷忽热，需要明确偏爱，对方在你炸毛前给确定性，你会非常忠诚柔软。",
+    friend:"很在意细节，一句敷衍可能刺痛，但也很护短只是嘴上不饶人。",
+    family:"容易对语气偏心敏感，防御时嘴硬，其实希望委屈被看见。",
+    shadow:"内耗在于先炸再后悔，警报太快容易把对方疲惫误判成不爱，事后又责备自己太敏感。",
+    growth:["建立暂停词：“我现在有点慌，给我十分钟”。","把指责换成需求：“你没回我我有点不安”。","区分对方疲惫与对你的否定，别把一次冷淡升级成判决。"],
+    matches:[
+      {id:"gravity",sc:90,vb:"认真重量接住脉冲警报",lo:"TA认真愿给确定感，能稳住你的不安，双方别用情绪测试对方。",fr:"重承诺不消失让你安全，直接说需求别刺探。",fa:"都较真，少猜多明说会稳很多。"},
+      {id:"solar",sc:87,vb:"稳定直球拆弹器",lo:"直接和温度能安抚你，不玩冷暴力，你要接住示好。",fr:"主动明朗不让你猜，别把热情消耗成义务。",fa:"直球沟通减少误读，也要控制防御狠话。"},
+      {id:"abyss",sc:80,vb:"冷热碰撞需要暂停词",lo:"你越追TA越沉默易互点，必须约定不冷处理，属磨合型。",fr:"TA不解释你易多想，需要明确信号。",fa:"你急TA躲，先约定暂停和复聊机制。"}
+    ]},
+  observer:{name:"清醒系",code:"OBSERVER · 观测仪",symbol:"◈",c1:"#b7d3d8",c2:"#527e8a",idx:"理性校准",tag:"习惯先观察、先判断、先稳住自己，看起来冷静，其实不是不在意，只是不想失控。",kws:["理性边界","先分析","慢热克制"],
+    portrait:"你在关系里清醒，不易被情绪带走，会先看事实和长期表现。需要边界与尊重，不喜欢情绪勒索。别人觉得你冷，其实你把在意放在稳定可靠里。",
+    love:"需要讲道理有边界的伴侣，不喜欢戏剧化拉扯，表达爱偏行动和长期判断。",
+    friend:"能给出清晰建议、不跟风起哄，相处清爽但偶尔显得有距离。",
+    family:"家里常是冷静分析者，不易被情绪裹挟，但家人希望你柔软一点。",
+    shadow:"内耗在于用理性压住感受，怕失控就把需求分析掉，结果对方不知道你也需要靠近。",
+    growth:["理性之外补一句感受：“分析完了，但我其实有点失落”。","别把先冷静变长期失联，给明确时间点。","允许不必永远正确，偶尔也可以靠着。"],
+    matches:[
+      {id:"buoyancy",sc:93,vb:"边界清爽不内耗",lo:"尊重空间不查岗很轻松，需偶尔增加亲密仪式。",fr:"聊天舒服互不施压，最不累组合，关键时靠得住。",fa:"彼此有分寸，防过度理性让亲近变淡。"},
+      {id:"aurora",sc:87,vb:"理性替极光兜住海啸",lo:"你让TA安心，TA让你不那么干，别用冷逻辑否定感受。",fr:"一个丰富一个帮落地，互补搭子。",fa:"能稳住敏感家人，但别只给结论不给情绪位置。"},
+      {id:"solar",sc:85,vb:"理性不冷，热忱不灼",lo:"热度融化克制，清醒帮TA不耗尽，明确回应主动。",fr:"一个热闹一个判断，互相校准。",fa:"一暖一冷气氛平衡，多给情绪肯定。"}
+    ]},
+  tide:{name:"潮汐系",code:"TIDE · 进退波",symbol:"⌁",c1:"#a7d8e8",c2:"#4a8cb0",idx:"潮汐节律",tag:"一阵热烈、一阵想退，情绪和能量都有周期，不是善变，是需要自己的涨落节奏。",kws:["周期起伏","情绪丰富","怕单调"],
+    portrait:"你有时非常想靠近分享，有时需要缩回充电。对单调重复敏感，需要新鲜感和节奏变化，但退潮不等于不在乎。",
+    love:"有张力和浪漫起伏，讨厌死水，对方要能理解退潮期而不是每次追问。",
+    friend:"有时很黏很能聊，有时突然安静，懂你的朋友知道不是翻脸只是周期。",
+    family:"起伏容易被误读成任性，其实你需要被允许有自己的节律和空间。",
+    shadow:"内耗在于怕忽冷忽热伤害关系，于是硬撑热情，又突然断电让人摸不着。",
+    growth:["提前标注节律：“这两天想安静不是针对你”。","退潮期做轻量连接，不必彻底失联。","把新鲜感分散到兴趣创作里。"],
+    matches:[
+      {id:"buoyancy",sc:89,vb:"都懂进退，不把退潮当绝情",lo:"给空间不追着问很舒服，约定好重要节点回应。",fr:"一周期一松弛，自然互相给呼吸感。",fa:"对方包容节奏，你主动说明不是疏远。"},
+      {id:"aurora",sc:85,vb:"情绪张力与浪漫同频",lo:"都丰富敏感易共鸣，防浪涌叠加，建立冷静复盘规则。",fr:"一起玩有灵感氛围，别互相放大低落。",fa:"都重感受气氛鲜活，减少即时情绪反应。"},
+      {id:"guardian",sc:83,vb:"稳定港湾接住周期性波动",lo:"稳定让你安心能接住退潮，明确告诉TA周期不玩消失。",fr:"可靠不追问是充电背景，也要回馈稳定。",fa:"TA是定海针，别把稳定当理所当然。"}
+    ]},
+  blackhole:{name:"黑洞系",code:"BLACKHOLE · 深渊引力",symbol:"✺",c1:"#c3a8ff",c2:"#5b3b9e",idx:"浓度阈值",tag:"爱恨浓度都很高，渴望绝对确定和深度绑定，一旦不安就会想抓住更多。",kws:["极高浓度","独占确认","怕被替代"],
+    portrait:"你很难浅浅喜欢，一旦投入就很深，渴望明确唯一彻底的确认。感受强烈，嫉妒占有欲也可能更明显。不是坏，只是太怕失去，容易把彼此吸得很紧。",
+    love:"需要极强确定感和深度连接，容不下模糊替代感，浓度是魅力也易互耗，需要边界。",
+    friend:"对好朋友也有强独占感，在意自己是不是最特别，被冷落反应很大。",
+    family:"渴望被偏爱重视，对偏心敏感，情绪浓度高需要被接住。",
+    shadow:"内耗在于浓度吞噬自己，越不安越想确认，越确认越怕不够，容易把关系变成全天候漩涡。",
+    growth:["把绝对唯一拆成可执行的安全约定，而不是试探极限。","不安时先自我安顿十分钟再沟通。","保留关系外的身份生活，你需要第二个支点。"],
+    matches:[
+      {id:"gravity",sc:88,vb:"浓度对等的强确认组合",lo:"都要确定感容易对上，防互相测试把确认变明说。",fr:"都把对方看得很重关系深，但要允许对方有其他重要关系。",fa:"都很重感情易深度绑定，别把爱等同占有。"},
+      {id:"guardian",sc:84,vb:"稳定边界托住黑洞恐慌",lo:"稳定行动比甜言蜜语更有效，尊重TA的边界和疲惫。",fr:"可靠不轻易离开能稳住你，减少试探直接说需要。",fa:"兜底让你安定，但不要把全部重量压上去。"},
+      {id:"observer",sc:78,vb:"冷静制衡需防误读冷漠",lo:"TA帮你降温，但别把理性当冷漠，属磨合型要明确解释需求。",fr:"给不同视角但情绪安抚少，提前对齐期待。",fa:"一浓一冷静易不满足，用具体规则替代猜测。"}
+    ]},
+  island:{name:"孤岛系",code:"ISLAND · 自洽星",symbol:"△",c1:"#cfe0c3",c2:"#6f9270",idx:"自洽指数",tag:"习惯自己消化、自己充电，不是不爱，只是不需要时刻连线，也不喜欢被追问。",kws:["高度自洽","独处充电","低表达需求"],
+    portrait:"一个人也能过得下去，情绪问题倾向自己处理。关系里真诚但不高频，看起来有点远，其实能量需在独处恢复。需要被信任，不喜欢被盘问。",
+    love:"需要信任不窒息的关系，不擅甜话但稳定长情，对方把独处误读成不爱你会无奈。",
+    friend:"不必天天聊但关系一直在，不喜欢被追问隐私，也不爱无效社交。",
+    family:"独立省心，但家人可能觉得不够亲近，你只是表达频率低。",
+    shadow:"内耗在于太习惯自己扛，忘了关系可以分担，你以为体贴对方却感到被挡在门外。",
+    growth:["偶尔主动同步一句近况，让对方知道你在。","把“我自己来”偶尔换成“你能陪我一下吗”。","明确告诉重要的人你的充电方式。"],
+    matches:[
+      {id:"buoyancy",sc:92,vb:"互相给空间，不绑架",lo:"都不喜欢窒息相处清爽，定期加一点亲密确认防变淡。",fr:"淡而稳朋友组合，互不施压需要时出现。",fa:"尊重边界，但防各自安好让亲情降温。"},
+      {id:"observer",sc:89,vb:"独立共鸣、沟通成本低",lo:"都理性有边界，防两个人都太克制忘了表达感受。",fr:"有内容不粘人，适合长期高质量友情。",fa:"讲道理给空间，但要补一点柔软表达。"},
+      {id:"abyss",sc:84,vb:"都习惯静默，舒适但防断联",lo:"都内收安静懂彼此，都不主动说时关系易降温。",fr:"安静默契，约定偶尔主动联络。",fa:"都偏内敛，别互相以为对方不需要。"}
+    ]}
+};
 
-    buoyancy: {
-      name: "浮力系",
-      code: "BUOYANCY · 云上舟",
-      symbol: "◌",
-      c1: "#b8dcf5",
-      c2: "#669fc9",
-      indexLabel: "松弛指数",
-      tagline: "爱得轻盈、留得住空间，不绑人也不喜欢被绑，但松弛不等于不在意。",
-      keywords: ["空间感", "顺其自然", "怕窒息"],
-      portrait: "你在关系里很看重呼吸感。你不喜欢频繁确认、查岗或把彼此绑得太紧，更相信舒服的相处会自己沉淀。别人有时会误以为你不够上心，其实你只是把在意放在不打扰、不逼迫的方式里。",
-      love: "你需要自由与信任并存的关系。太强的占有欲会让你后退，但对方稳定出现时，你其实很愿意长久。",
-      friend: "你是那种相处不累的朋友，不查岗、不要求秒回，也不会因为对方有新朋友就立刻紧张。",
-      family: "在家庭里你不喜欢被过度干涉，也倾向于给家人空间；但容易被长辈误读为“不够亲”。",
-      shadow: "内耗点在于「用松弛掩饰在意」。有时你明明有点失落，却告诉自己“无所谓”，久了对方真的以为你不在乎。",
-      growth: [
-        "在关键节点主动落地：平时可以轻盈，但对方低谷、重要决定时，给一次明确的“我在”。",
-        "把“我需要空间”说清楚，而不是突然消失；明确边界比冷处理更让人安心。",
-        "允许自己承认在意，不必把独立演成毫无波澜。"
-      ],
-      topMatches: [
-        {
-          id: "observer",
-          score: 93,
-          vibe: "边界清爽的平行星系",
-          love: "你们都尊重空间，不会互相消耗；需要偶尔主动增加一点温度，防止
+const Q = [
+  {title:"很在意的人突然回复变慢、语气变冷，你的第一反应更接近？",opts:[
+    ["大脑立刻拉响警报，反复回看聊天记录，猜自己哪句说错了","landmine","blackhole"],
+    ["会有一点点在意，但很快劝自己“大概在忙”，先去干别的","buoyancy","observer"],
+    ["表面若无其事，心里悄悄退回半步，提醒自己别太依赖","abyss","island"],
+    ["不太喜欢悬着，找机会直接问清楚，不想靠猜","gravity","solar"]
+  ]},
+  {title:"当一段关系变得很亲密，你最真实的感受是？",opts:[
+    ["想把彼此嵌进生活里，确认“你是我唯一且坚定的选择”","blackhole","gravity"],
+    ["亲密很好，但需要保留独处和冷静观察的空间","observer","buoyancy"],
+    ["可以亲近，但骨子里习惯一个人消化，不想太麻烦别人","island","abyss"],
+    ["想把温度和能量都给对方，也希望对方给出热烈回应","solar","vine"]
+  ]},
+  {title:"朋友或伴侣情绪很低落来找你，你通常会？",opts:[
+    ["用细腻的话接住情绪，想制造一点浪漫或仪式感让对方好起来","aurora","solar"],
+    ["先替对方想解决办法，能帮的立刻帮，习惯做兜底的人","guardian","gravity"],
+    ["很容易被带动，想一直陪着对方，甚至有点怕对方不需要我","vine","tide"],
+    ["情绪跟着起伏，今天想黏着安慰，明天可能自己先没电","tide","landmine"]
+  ]},
+  {title:"关系里出现“不确定感”时，你更可能怎么处理？",opts:[
+    ["越想越重，直到确认对方的重视才安心","gravity","blackhole"],
+    ["先沉默观察，把很多疑问收在心里自己消化","abyss","island"],
+    ["暂时放一放，觉得关系不必时时确认，顺其自然","buoyancy","observer"],
+    ["干脆减少期待，退回到自己的生活里，避免受伤","island","abyss"]
+  ]},
+  {title:"集体聚会或多人关系里，你通常是？",opts:[
+    ["气氛热场或主动照顾别人，不希望有人被冷落","solar","guardian"],
+    ["表面平静，其实很敏锐，谁态度变了一点你都能感觉到","landmine","observer"],
+    ["习惯抽离半步，安静看全局，不太喜欢卷入情绪","observer","island"],
+    ["不自觉承担起照顾局面的责任，哪怕自己其实有点累","guardian","gravity"]
+  ]},
+  {title:"你在关系里最怕听到或遇到的是？",opts:[
+    ["对方态度冷掉、关系没有回应，会让我一下失去支点","vine","tide"],
+    ["被敷衍、被模糊对待，或者发现自己不是被坚定选择","blackhole","landmine"],
+    ["被困在单调和重复里，关系没了心动和波澜","tide","aurora"],
+    ["被粗暴否定我的敏感和想象，觉得“没人真正懂”","aurora","abyss"]
+  ]},
+  {title:"当对方需要空间，或者你们发生分歧时，你会？",opts:[
+    ["第一反应是确认关系还在不在，想把话说开","gravity","landmine"],
+    ["尊重空间，先把自己的节奏稳住，不硬追","buoyancy","observer"],
+    ["嘴上说没事，心里反复咀嚼，等对方主动来懂","abyss","tide"],
+    ["先默默把能做的补上、把局面稳住，不太擅长索取","guardian","gravity"]
+  ]},
+  {title:"对方夸你或认可你的时候，你心里更接近？",opts:[
+    ["会开心，也会想回馈更多热情，让气氛继续亮下去","solar","aurora"],
+    ["嘴上说“还好吧”，心里其实反复确认对方是不是真心的","landmine","abyss"],
+    ["很喜欢被肯定的感觉，甚至会因此更依赖对方","vine","tide"],
+    ["保持一点清醒，听听就好，不太因为夸奖改变自我判断","observer","island"]
+  ]},
+  {title:"当你在关系里感到疲惫时，你更可能？",opts:[
+    ["先进入自己的潮汐期，忽冷忽热，等能量自己回来","tide","island"],
+    ["断联、独处，回到自己的安全空间里充电","island","observer"],
+    ["越想越不安，忍不住反复确认对方会不会离开","blackhole","landmine"],
+    ["靠幻想、审美或一点浪漫刺激把自己重新点亮","aurora","solar"]
+  ]},
+  {title:"你怎样表达“我很在意你”？",opts:[
+    ["记住细节、默默替对方留后路，不一定会说","abyss","guardian"],
+    ["帮对方解决现实问题，在关键时刻出现","guardian","gravity"],
+    ["不绑着对方，给对方自由，同时保持稳定出现","buoyancy","observer"],
+    ["用行动和清晰的边界表达：我选择你，但我也有自己","observer","island"]
+  ]},
+  {title:"如果关系里出现竞争或比较（比如对方某方面比你顺），你会？",opts:[
+    ["会被激起强烈的认真劲儿，希望自己也能站稳","gravity","solar"],
+    ["会真心替对方高兴，同时暗暗给自己打气","solar","guardian"],
+    ["容易把对方的优秀跟自己价值绑在一起，有点焦虑","vine","tide"],
+    ["表面祝福，心里却会刺痛，甚至反复想自己是不是不够好","landmine","blackhole"]
+  ]},
+  {title:"你理想中的长期关系更像？",opts:[
+    ["高浓度、唯一且彻底的互相确认，哪怕有占有欲也能被接住","blackhole","gravity"],
+    ["有热烈也有留白，像潮汐一样有起伏但始终连接","tide","aurora"],
+    ["各自独立又彼此信任，不打扰但随时能靠","island","buoyancy"],
+    ["有浪漫滤镜、精神共鸣和独一无二的仪式感","aurora","abyss"]
+  ]}
+];
+
+let step=0, answers=[];
+const $=id=>document.getElementById(id);
+const cover=$("coverScreen"),quiz=$("quizScreen"),result=$("resultScreen");
+
+function svg(id,size,cls){
+  const t=T[id],u=id+Math.random().toString(36).slice(2,6),s=size||120,c=cls||"hero-svg";
+  return `<svg class="${c}" style="width:${s}px;height:${s}px" viewBox="0 0 120 120" fill="none">
+    <defs>
+      <radialGradient id="g${u}" cx="50%" cy="45%" r="55%"><stop offset="0%" stop-color="#fff" stop-opacity=".95"/><stop offset="48%" stop-color="${t.c1}" stop-opacity=".65"/><stop offset="100%" stop-color="${t.c2}" stop-opacity=".08"/></radialGradient>
+      <linearGradient id="b${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${t.c1}"/><stop offset="100%" stop-color="${t.c2}"/></linearGradient>
+    </defs>
+    <circle cx="60" cy="60" r="50" fill="url(#g${u})"/>
+    <ellipse cx="60" cy="62" rx="46" ry="20" transform="rotate(-18 60 62)" stroke="${t.c2}" stroke-opacity=".35" stroke-width="1.2" stroke-dasharray="2 5"/>
+    <ellipse cx="60" cy="62" rx="34" ry="44" transform="rotate(24 60 62)" stroke="${t.c1}" stroke-opacity=".75"/>
+    <circle cx="60" cy="60" r="24" fill="url(#b${u})" opacity=".92"/>
+    <circle cx="52" cy="51" r="7" fill="#fff" opacity=".28"/>
+    <text x="60" y="67" text-anchor="middle" font-size="22" fill="#fff" font-family="Georgia,serif" font-weight="700">${t.symbol}</text>
+    <circle cx="24" cy="42" r="3" fill="${t.c1}"/><circle cx="98" cy="34" r="2.4" fill="${t.c2}" opacity=".7"/><circle cx="92" cy="88" r="2" fill="${t.c1}"/>
+  </svg>`;
+}
+
+function render(){
+  const q=Q[step],num=String(step+1).padStart(2,"0");
+  $("quizCount").textContent=`${num} / 12`;
+  $("qNumber").textContent=`QUESTION ${num}`;
+  $("qTitle").textContent=q.title;
+  $("progressFill").style.width=((step)/12*100+8)+"%";
+  const box=$("optionsBox");box.innerHTML="";
+  const keys=["A","B","C","D"],saved=answers[step];
+  q.opts.forEach((o,i)=>{
+    const b=document.createElement("button");
+    b.type="button";b.className="opt-btn"+(saved&&saved.i===i?" selected":"");
+    b.innerHTML=`<span class="opt-key">${keys[i]}</span><span>${o[0]}</span>`;
+    b.onclick=()=>choose(i);
+    box.appendChild(b);
+  });
+  $("prevBtn").disabled=step===0;
+  $("nextBtn").disabled=!saved;
+  $("nextBtn").textContent=step===11?"生成报告 →":"下一步 →";
+  $("quizTip").textContent=saved?"已选择，可点下一步；也可以返回修改上一题":"先选一个最贴近你的选项，再点下一步";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function choose(i){
+  const q=Q[step],o=q.opts[i];
+  answers[step]={i,main:o[1],sub:o[2]};
+  document.querySelectorAll(".opt-btn").forEach((b,idx)=>b.classList.toggle("selected",idx===i));
+  $("nextBtn").disabled=false;
+  $("quizTip").textContent="已选择，可点下一步；也可以返回修改上一题";
+}
+
+function calc(){
+  const sc={};Object.keys(T).forEach(k=>sc[k]=0);
+  answers.forEach(a=>{if(!a)return;sc[a.main]+=3;sc[a.sub]+=1});
+  const order=Object.keys(T).sort((a,b)=>sc[b]-sc[a]||Object.keys(T).indexOf(a)-Object.keys(T).indexOf(b));
+  const top=order[0],topSc=sc[top]||0;
+  const pct=Math.min(96,Math.max(64,54+topSc*2));
+  return{top,pct};
+}
+
+function showResult(){
+  const {top,pct}=calc(),t=T[top];
+  cover.classList.add("hidden");quiz.classList.add("hidden");result.classList.remove("hidden");
+  $("resultHeroSvg").innerHTML=svg(top,124);
+  $("resultTypeName").textContent=t.name;
+  $("resultCode").textContent=t.code;
+  $("resultTagline").textContent=t.tag;
+  $("indexNum").innerHTML=`${pct}<small>/100</small>`;
+  $("indexTitle").textContent=t.idx;
+  $("indexFill").style.width=pct+"%";
+  $("keywordRow").innerHTML=t.kws.map(k=>`<span class="kw">${k}</span>`).join("");
+  $("portraitText").textContent=t.portrait;
+  $("loveText").textContent=t.love;
+  $("friendText").textContent=t.friend;
+  $("familyText").textContent=t.family;
+  $("shadowText").textContent=t.shadow;
+  $("growthList").innerHTML=t.growth.map((g,i)=>`<li data-i="${i+1}">${g}</li>`).join("");
+  $("matchList").innerHTML=t.matches.map((m,i)=>{
+    const mt=T[m.id];
+    return `<div class="match-card">
+      <div class="match-top">
+        <div class="match-rank">0${i+1}</div>
+        <div class="match-svg-wrap">${svg(m.id,48,"match-svg")}</div>
+        <div class="match-title-wrap"><div class="match-name">${mt.name}</div><div class="match-vibe">${m.vb}</div></div>
+        <div class="match-score"><strong>${m.sc}%</strong><span>匹配度</span></div>
+      </div>
+      <div class="match-scenes">
+        <div class="match-scene-row"><span class="scene-badge">爱情</span><span>${m.lo}</span></div>
+        <div class="match-scene-row"><span class="scene-badge fr">友情</span><span>${m.fr}</span></div>
+        <div class="match-scene-row"><span class="scene-badge fa">亲情</span><span>${m.fa}</span></div>
+      </div>
+    </div>`;
+  }).join("");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+$("startBtn").onclick=()=>{step=0;answers=[];cover.classList.add("hidden");result.classList.add("hidden");quiz.classList.remove("hidden");render()};
+$("prevBtn").onclick=()=>{if(step>0){step--;render()}};
+$("nextBtn").onclick=()=>{if(!answers[step])return;if(step<11){step++;render()}else showResult()};
+$("againBtn").onclick=()=>{step=0;answers=[];result.classList.add("hidden");quiz.classList.add("hidden");cover.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};
+$("shareBtn").onclick=()=>{
+  const {top,pct}=calc(),t=T[top];
+  const txt=`【十二系情感引力场测试】\n我的情感人设：${t.name}（${t.idx} ${pct}/100）\n「${t.tag}」\n\n最匹配前3：\n`+t.matches.map((m,i)=>`${i+1}. ${T[m.id].name}（${m.sc}%）——${m.vb}`).join("\n")+`\n\n${t.portrait}\n\n—— 十二系情感引力场`;
+  const btn=$("shareBtn"),old=btn.textContent;
+  const done=()=>{btn.textContent="✅ 已复制，去分享吧";setTimeout(()=>btn.textContent=old,1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback(txt,done))}else fallback(txt,done);
+};
+function fallback(txt,done){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){alert("复制失败，请手动截图～")}document.body.removeChild(ta)}
+})();
+</script>
+</body>
+</html>
